@@ -58,7 +58,7 @@ module Atach
   # @note Ghost sessions may be listed if dtach did not cleanly exit
   #   and must be deleted manually.
   def self.list_sessions(full_path=false)
-    return unless File.exists? SOCKET_DIR
+    return unless File.exist? SOCKET_DIR
     Dir["#{SOCKET_DIR}/*.dtach"].each do |session|
       if session =~ /^.*\/(.+)\.dtach$/
         $stdout.puts session if full_path
@@ -125,7 +125,7 @@ module Atach
       exit 1
     end
 
-    Dir.mkdir SOCKET_DIR unless File.exists? SOCKET_DIR
+    Dir.mkdir SOCKET_DIR unless File.exist? SOCKET_DIR
 
     options = {:name => nil, :detached => false}
     dtach_options = []
